@@ -38,3 +38,4 @@ jobs:
         with:
           executable-name: trias_tram_monitor
           target: ${{ matrix.platform.target }}
+          changes-file: ""
