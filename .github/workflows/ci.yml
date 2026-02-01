@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.platform.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        platform:
+          - name: Linux-x86_64
+            target: x86_64-unknown-linux-musl
+
+          - name: Android-armv7
+            target: armv7-linux-androideabi
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build binary
+        uses: houseabsolute/actions-rust-cross@v1
+        with:
+          command: build
+          target: ${{ matrix.platform.target }}
+          args: "--locked --release"
+          strip: true
+
+      - name: Publish
+        uses: houseabsolute/actions-rust-release@v0
+        with:
+          executable-name: trias_tram_monitor
+          target: ${{ matrix.platform.target }}
