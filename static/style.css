@@ -1,0 +1,143 @@
+:root {
+  font-size: 62.5%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  color: #ddd;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-weight: 500;
+}
+
+/* === Header === */
+header {
+  padding-bottom: 1rem;
+  border-bottom: 0.4rem solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.station-name {
+  font-size: 4.8rem;
+  font-weight: bold;
+}
+
+.update-time {
+  font-size: 2.4rem;
+  color: #888;
+}
+
+/* === Table general === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 2.4rem;
+  border-bottom: 0.2rem solid #1a1a1a;
+  vertical-align: middle;
+  font-size: 4.2rem;
+}
+
+tr {
+  --vehicle-color: #888;
+}
+
+tbody:empty::after {
+  content: "Loading...";
+  display: block;
+  text-align: center;
+  padding: 4rem;
+  font-size: 4.2rem;
+  color: #ddd;
+}
+
+td:first-child {
+  width: 10rem;
+}
+
+td:nth-child(n + 4) {
+  width: 20rem;
+}
+
+/* === Table: vehicle icons (+ colors) === */
+.vehicle-bus {
+  --vehicle-color: #17c456;
+}
+
+.vehicle-tram {
+  --vehicle-color: #4c85ff;
+}
+
+.vehicle-rail {
+  --vehicle-color: #ff554c;
+}
+
+.icon {
+  width: 6rem;
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  color: var(--vehicle-color);
+}
+
+/* === Table: line number === */
+.line {
+  display: inline-block;
+  min-width: 8rem;
+  padding: 0.8rem 2rem;
+  background-color: var(--vehicle-color);
+  color: #000000;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 0.8rem;
+}
+
+/* === Table: destination === */
+.destination {
+  font-size: 5.6rem;
+  color: #ddd;
+}
+
+/* === Table: departures === */
+.departure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 10rem;
+}
+
+.delay {
+  font-size: 1.6rem;
+  color: #fbbf24;
+  height: 1.4rem;
+  margin-bottom: 0rem;
+}
+
+.time {
+  font-size: 6.4rem;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.time.delayed {
+  color: #fbbf24;
+}
+
+.time.on-time {
+  color: #22c55e;
+}
+
+.time-unit {
+  font-size: 2.6rem;
+  color: #888;
+  margin-left: 0.4rem;
+}
