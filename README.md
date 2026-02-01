@@ -17,7 +17,7 @@ See [here](https://www.verbundlinie.at/de/kundenservice/weitere-infostellen/faqs
 
 ## Setup
 
-You can build the project from source with
+You can either fetch a release or you can build the project from source with:
 
 ```bash
 cargo build --release
